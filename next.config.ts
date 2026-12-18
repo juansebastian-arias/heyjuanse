@@ -47,6 +47,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return RETIRED.map(([source, destination]) => ({ source, destination, permanent: false }));
   },
+  // A temporary personal page (December 2026), a single self-contained file in public/.
+  // Remove public/diciembre.html and this rewrite to retire it.
+  async rewrites() {
+    return [{ source: "/diciembre", destination: "/diciembre.html" }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
