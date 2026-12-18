@@ -40,7 +40,7 @@ h1{font-weight:400;font-size:clamp(44px,5.7vw,91px);line-height:.98;letter-spaci
 h1 em{display:block;font-weight:400;letter-spacing:-.065em;color:#e3bd88}
 .intro{font-size:clamp(17px,1.7vw,21px);line-height:1.55;color:var(--sub);margin:0 0 30px;max-width:410px}
 .intro strong{font-weight:400;color:var(--paper)}
-.player{position:relative;overflow:hidden;aspect-ratio:4/5;width:min(100%,400px,calc((100svh - 480px)*.8));min-width:min(100%,280px);border:1px solid #d8ae726a;background:radial-gradient(ellipse at 50% 10%,#473a34,#181b23 63%);box-shadow:0 13px 35px #0005}
+.player{position:relative;overflow:hidden;aspect-ratio:4/5;width:min(100%,420px,calc((100svh - 440px)*.8));min-width:min(100%,260px);border:1px solid #d8ae726a;background:radial-gradient(ellipse at 50% 10%,#473a34,#181b23 63%);box-shadow:0 13px 35px #0005}
 .player:before{content:"";position:absolute;inset:7px;border:1px solid #d8ae7233;pointer-events:none;z-index:2}
 .player .curtain{position:absolute;inset:0;pointer-events:none;opacity:.65;display:flex;justify-content:space-between}
 .curtain i{height:100%;width:18%;background:repeating-linear-gradient(102deg,#6d3434 0%,#a7594c 12%,#3c242c 31%,#643238 46%);clip-path:polygon(0 0,100% 0,63% 54%,92% 100%,0 100%)}
@@ -64,11 +64,26 @@ dialog::backdrop{background:#07121c9c;backdrop-filter:blur(4px)}
 .memory button{border:1px solid #e3bd8860;color:var(--gold);background:transparent;border-radius:2px;padding:10px 22px;cursor:pointer;font:500 12px system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
 @media(min-width:1000px) and (min-height:760px){.art{width:min(100%,calc((100svh - 165px)*.75));justify-self:center}.art-frame{margin:auto}}
 @media(max-width:760px){.shell{padding:16px 16px 25px;justify-content:flex-start}.masthead{font-size:10px;padding-bottom:12px}.layout{display:flex;flex-direction:column;gap:29px;padding:19px 0 28px;align-items:stretch}.letter{display:contents}.eyebrow{display:none}.letter h1{order:-4;font-size:clamp(42px,10.4vw,65px);margin:0;text-align:center;line-height:1.01}.letter .intro{order:-3;text-align:center;font-size:18px;margin:-15px auto 0;max-width:320px}.art{order:-2}.player{order:0;width:min(100%,440px);margin:0 auto}.note{margin:-17px 0 0;text-align:center;font-size:15px}.signature{margin:0 auto;text-align:center}.art-caption{font-size:11px}.footer{font-size:9px;letter-spacing:.09em}.placeholder .icon{width:44px;height:44px}.placeholder span:last-child{font-size:9px;letter-spacing:.16em}}
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 20% 30%,#27323a,transparent 55%),radial-gradient(ellipse at 85% 90%,#3e2729,transparent 55%),#101c27}
+.gate form{width:min(100%,380px);text-align:center;border:1px solid #d8ae7270;padding:40px 30px 30px;position:relative;box-shadow:0 22px 70px #0006}
+.gate form:before{content:"";position:absolute;inset:6px;border:1px solid #e2c7a940;pointer-events:none}
+.gate .symbol{color:var(--gold);font-size:30px;margin-bottom:10px;text-shadow:0 0 18px #ffce8070}
+.gate .eyebrow{display:flex;justify-content:center;margin:0 0 26px;font-size:11px}
+.gate .eyebrow:before{display:none}
+.gate label{display:block;font-size:clamp(24px,6vw,30px);letter-spacing:-.02em;margin-bottom:18px;color:var(--paper)}
+.gate input{width:100%;font:400 19px Georgia,serif;text-align:center;color:var(--paper);background:#0b151e;border:1px solid #d8ae7260;border-radius:2px;padding:13px 12px;outline:none}
+.gate input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8ae7225}
+.gate button{margin-top:16px;width:100%;border:1px solid #e3bd8890;color:#101c27;background:var(--gold);border-radius:2px;padding:13px 22px;cursor:pointer;font:600 12px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.gate .error{min-height:22px;margin:14px 0 0;color:#e7a39c;font-size:15px;font-style:italic}
+.gate.shake form{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media(min-width:761px){.letter h1{font-size:clamp(44px,min(5vw,8svh),84px);margin-bottom:18px}.intro{margin-bottom:22px}.eyebrow{margin-bottom:18px}.signature{margin-top:20px}.layout{padding:20px 0 24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}.hotspot:before{opacity:.6}}
 </style>
 </head>
 <body>
-<main class="shell">
+<div id="gate" class="gate"><form id="gate-form" autocomplete="off"><div class="symbol" aria-hidden="true">✦</div><p class="eyebrow">Para Guadalupe</p><label for="clave">La clave de siempre:</label><input id="clave" name="clave" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required><button type="submit">Entrar</button><p class="error" id="gate-error" role="alert"></p></form></div>
+<main class="shell" id="content" hidden>
 <header class="masthead"><span class="brand"><span class="star">✦</span> Para Guadalupe</span><span class="date">Diciembre · 2026</span></header>
 <div class="layout">
 <figure class="art">
@@ -122,15 +137,29 @@ document.getElementById('close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 dialog.addEventListener('close',()=>lastButton?.focus());
 const video=document.getElementById('video');
+const KEY_HASH="37e7dab721b03954ab7ed67d6c600663698fa1dfd4026eaae7e62a94f0ca78e0";
+const gate=document.getElementById('gate'),gateForm=document.getElementById('gate-form'),clave=document.getElementById('clave'),gateError=document.getElementById('gate-error');
+async function hash(text){const data=new TextEncoder().encode(text);const buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+function unlock(){gate.remove();document.getElementById('content').hidden=false;startVideo();}
+let saved=null;try{saved=localStorage.getItem('diciembre-clave');}catch(e){}
+if(saved===KEY_HASH){unlock();}else{clave.focus();}
+gateForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const h=await hash(clave.value.trim().toLowerCase());
+ if(h===KEY_HASH){try{localStorage.setItem('diciembre-clave',h);}catch(e){}unlock();}
+ else{gateError.textContent='Esa no es. Intenta otra vez.';gate.classList.remove('shake');void gate.offsetWidth;gate.classList.add('shake');clave.select();}
+});
+function startVideo(){
 if(VIDEO_URL){
  video.src=VIDEO_URL;
+ document.getElementById('title').innerHTML='Una sorpresa<br><em>para ti.</em>';
+ document.getElementById('intro').innerHTML='<strong>Feliz cumpleaños, preciosa.</strong><br>Esto es para ti.';
+ document.getElementById('note').textContent='Con cariño y cuestionables habilidades musicales.';
  video.addEventListener('loadedmetadata',()=>{
   document.getElementById('placeholder').hidden=true;document.getElementById('curtain').hidden=true;video.hidden=false;
-  document.getElementById('title').innerHTML='Una sorpresa<br><em>para ti.</em>';
-  document.getElementById('intro').innerHTML='<strong>Feliz cumpleaños, preciosa.</strong><br>Esto es para ti.';
-  document.getElementById('note').textContent='Con cariño y cuestionables habilidades musicales.';
  },{once:true});
  video.addEventListener('error',()=>{video.hidden=true;document.getElementById('placeholder').hidden=false;document.getElementById('curtain').hidden=false;});
+}
 }
 </script>
 </body>
